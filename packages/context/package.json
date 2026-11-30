@@ -64,7 +64,7 @@
     "@total-typescript/tsconfig": "^1.0.4",
     "@types/better-sqlite3": "^9.6.0",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^24.9.1",
+    "@types/node": "^26.6.11",
     "@types/turndown": "^5.0.5",
     "@typescript/native": "npm:typescript@^7.0.2",
     "rimraf": "^6.0.1",

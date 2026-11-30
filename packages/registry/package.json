@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@total-typescript/tsconfig": "^1.0.4",
-    "@types/node": "^24.9.1",
+    "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.0.2",
     "rimraf": "^6.0.1",
     "tsconfig-paths": "^4.2.0",
