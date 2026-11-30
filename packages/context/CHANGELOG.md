@@ -1,5 +1,11 @@
 # @neuledge/context
 
+## 2.0.2
+
+### Patch Changes
+
+- [#237](https://github.com/neuledge/context/pull/237) [`09dd8aa`](https://github.com/neuledge/context/commit/09dd8aa4b3aed28fbcb492c6a88a6baab16b2815) Thanks [@human0-bot](https://github.com/apps/human0-bot)! - Refresh runtime dependencies `@inquirer/prompts`, `ignore`, and `defuddle`.
+
 ## 2.0.1
 
 ### Patch Changes
