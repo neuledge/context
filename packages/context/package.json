@@ -43,11 +43,11 @@
   "author": "Neuledge",
   "license": "Apache-2.0",
   "dependencies": {
-    "@inquirer/prompts": "^8.2.0",
+    "@inquirer/prompts": "^8.8.1",
     "@modelcontextprotocol/sdk": "^1.11.4",
     "commander": "^15.1.0",
-    "defuddle": "^0.19.7",
-    "ignore": "^7.0.16",
+    "defuddle": "^0.19.13",
+    "ignore": "^7.0.17",
     "linkedom": "^0.18.12",
     "remark-frontmatter": "^5.0.0",
     "remark-parse": "^11.0.0",
@@ -71,9 +71,9 @@
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.20.6",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "8.3.8",
+    "vite": "8.4.0",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "tsx": {
     "require": [
