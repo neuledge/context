@@ -1,5 +1,11 @@
 # @neuledge/context
 
+## 2.0.3
+
+### Patch Changes
+
+- [#241](https://github.com/neuledge/context/pull/241) [`f293679`](https://github.com/neuledge/context/commit/f293679ba366004467aad96d8710b74cbade7f0a) Thanks [@human0-bot](https://github.com/apps/human0-bot)! - Refresh the resolved runtime dependency version of `cross-spawn` (pulled in transitively through `@modelcontextprotocol/sdk`) to its patched release to address a security advisory.
+
 ## 2.0.2
 
 ### Patch Changes
