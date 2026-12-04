@@ -3,7 +3,16 @@ description: "ORM for TypeScript and JavaScript"
 repository: https://github.com/typeorm/typeorm
 
 versions:
+  # TypeORM 1.1.4 moved docs from `docs/` to `apps/website/docs/`
+  # and dropped the top-level `docs/` folder.
+  - min_version: "1.1.4"
+    source:
+      type: git
+      url: https://github.com/typeorm/typeorm
+      docs_path: apps/website/docs
+    tag_pattern: "{version}"
   - min_version: "0.3.0"
+    max_version: "1.1.4"
     source:
       type: git
       url: https://github.com/typeorm/typeorm
