@@ -11,21 +11,21 @@
     "tags": "pnpm -r exec -- bash -c 'pkg=$(jq -r .name package.json); ver=$(jq -r .version package.json); tag=\"$pkg@$ver\"; if ! git rev-parse \"$tag\" >/dev/null 2>&1; then git tag \"$tag\" && echo \"Tagged $tag\"; fi' && git push --tags"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "turbo": "^2.11.13"
   },
   "packageManager": "pnpm@10.27.0",
   "pnpm": {
     "overrides": {
       "@hono/node-server": "2.1.6",
-      "cross-spawn": "7.1.0",
+      "cross-spawn": "7.1.1",
       "defuddle": "0.19.13",
       "esbuild": "0.28.2",
-      "glob": "14.0.3",
+      "glob": "14.0.6",
       "hono": "4.13.16",
-      "minimatch": "11.0.8",
+      "minimatch": "11.0.10",
       "qs": "6.16.1"
     },
     "onlyBuiltDependencies": [
