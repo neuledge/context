@@ -5,6 +5,7 @@
     { "repo": "neuledge/context" }
   ],
   "commit": false,
+  "format": false,
   "fixed": [],
   "linked": [],
   "access": "public",
