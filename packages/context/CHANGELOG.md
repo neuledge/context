@@ -1,5 +1,11 @@
 # @neuledge/context
 
+## 2.0.4
+
+### Patch Changes
+
+- [#247](https://github.com/neuledge/context/pull/247) [`891a6a1`](https://github.com/neuledge/context/commit/891a6a1405a4bbb76d3f1c991650c45a2743de5f) Thanks [@human0-bot](https://github.com/apps/human0-bot)! - Refresh resolved runtime dependency versions: `@inquirer/prompts` and `css-what` (via `linkedom`).
+
 ## 2.0.3
 
 ### Patch Changes
