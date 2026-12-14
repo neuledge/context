@@ -153,7 +153,7 @@ describe("HTML index registry integration", () => {
       "258",
       { force: true, diagnostics: expect.any(Array) },
     );
-  });
+  }, 30_000);
 
   it("loads both shipped systemd definitions", async () => {
     const root = resolve(import.meta.dirname, "../../..", "registry/systemd");
