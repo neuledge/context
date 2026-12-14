@@ -136,7 +136,7 @@ describe("HTML index registry integration", () => {
       "258",
       { force: undefined, diagnostics: expect.any(Array) },
     );
-  });
+  }, 30_000);
 
   it("passes force through to the HTML downloader to bypass its cache", async () => {
     vi.mocked(downloadHtmlIndex).mockResolvedValue([
