@@ -3,7 +3,21 @@ description: "Performant, flexible and extensible forms with easy-to-use validat
 repository: https://github.com/react-hook-form/react-hook-form
 
 versions:
+  # react-hook-form 7.94.0 removed the translated READMEs and docs/Template.md
+  # from docs/ (upstream "repo readme cleanup"), leaving only images there.
+  # The root README.md is the documentation again, so scan the repo root
+  # (no docs_path) and exclude the test-app and generated API report files
+  # a root scan would otherwise pick up.
+  - min_version: "7.94.0"
+    source:
+      type: git
+      url: https://github.com/react-hook-form/react-hook-form
+      exclude_paths:
+        - "app/**"
+        - "reports/**"
+    tag_pattern: "v{version}"
   - min_version: "7.0.0"
+    max_version: "7.94.0"
     source:
       type: git
       url: https://github.com/react-hook-form/react-hook-form
