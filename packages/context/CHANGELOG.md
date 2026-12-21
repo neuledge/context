@@ -1,5 +1,11 @@
 # @neuledge/context
 
+## 2.0.5
+
+### Patch Changes
+
+- [#252](https://github.com/neuledge/context/pull/252) [`184ff89`](https://github.com/neuledge/context/commit/184ff89bab55823411abed03c5ca31c4b3c5fe0b) Thanks [@human0-bot](https://github.com/apps/human0-bot)! - Refresh resolved runtime dependency versions: `@modelcontextprotocol/sdk` and `ignore`.
+
 ## 2.0.4
 
 ### Patch Changes
