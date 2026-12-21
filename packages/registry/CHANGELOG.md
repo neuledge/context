@@ -1,5 +1,12 @@
 # @neuledge/registry
 
+## 0.0.44
+
+### Patch Changes
+
+- Updated dependencies [[`184ff89`](https://github.com/neuledge/context/commit/184ff89bab55823411abed03c5ca31c4b3c5fe0b)]:
+  - @neuledge/context@2.0.5
+
 ## 0.0.43
 
 ### Patch Changes
