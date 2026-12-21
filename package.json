@@ -11,10 +11,10 @@
     "tags": "pnpm -r exec -- bash -c 'pkg=$(jq -r .name package.json); ver=$(jq -r .version package.json); tag=\"$pkg@$ver\"; if ! git rev-parse \"$tag\" >/dev/null 2>&1; then git tag \"$tag\" && echo \"Tagged $tag\"; fi' && git push --tags"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.1.0",
-    "turbo": "^2.11.13"
+    "@changesets/cli": "^3.2.0",
+    "turbo": "^2.11.17"
   },
   "packageManager": "pnpm@10.27.0",
   "pnpm": {

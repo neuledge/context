@@ -191,8 +191,7 @@ export interface FetchedWebPage {
  * went wrong so callers can surface a useful error to the user.
  */
 export type FetchWebPageResult =
-  | ({ ok: true } & FetchedWebPage)
-  | { ok: false; reason: string };
+  ({ ok: true } & FetchedWebPage) | { ok: false; reason: string };
 
 /**
  * Fetch a web page and return it as markdown-ready content.
