@@ -36,11 +36,11 @@
     "@total-typescript/tsconfig": "^1.0.4",
     "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.23.16",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   },
