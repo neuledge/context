@@ -642,19 +642,47 @@ export function parseAsciidoc(source: string, filePath: string): ParsedDoc {
 }
 
 /**
- * Detect RST heading underline characters and their hierarchy.
- * RST determines heading level by the order underline characters first appear.
+ * Detect RST heading styles and their hierarchy.
+ * RST determines heading level by the order heading styles first appear.
  */
-function detectRstHeadingLevel(
-  charOrder: string[],
-  underlineChar: string,
-): number {
-  let idx = charOrder.indexOf(underlineChar);
+function detectRstHeadingLevel(charOrder: string[], style: string): number {
+  let idx = charOrder.indexOf(style);
   if (idx === -1) {
-    charOrder.push(underlineChar);
+    charOrder.push(style);
     idx = charOrder.length - 1;
   }
   return idx;
+}
+
+const RST_ADORNMENT = /^([=\-~^"+`#:.'_*!$%&,;<>?@\\|/(){}[\]])\1{2,}$/;
+
+/**
+ * Map each RST heading's title line index to its style. A style is the
+ * underline character plus whether an identical overline sits above the title,
+ * since docutils treats `=` over-and-under and `=` under-only as two levels.
+ * The overline must follow a blank line, so a table's bottom border right above
+ * a title is not read as one.
+ */
+function rstHeadings(
+  lines: string[],
+): Map<number, { style: string; overline: boolean }> {
+  const headings = new Map<number, { style: string; overline: boolean }>();
+  for (let i = 0; i < lines.length - 1; i++) {
+    const title = lines[i] ?? "";
+    const underline = lines[i + 1] ?? "";
+    if (
+      !title.trim() ||
+      !RST_ADORNMENT.test(underline) ||
+      underline.length < title.trim().length
+    ) {
+      continue;
+    }
+    const overline =
+      i > 0 && lines[i - 1] === underline && !lines[i - 2]?.trim();
+    const char = underline[0] as string;
+    headings.set(i, { style: overline ? char + char : char, overline });
+  }
+  return headings;
 }
 
 /**
@@ -677,22 +705,15 @@ export function parseRestructuredText(
   }
 
   const lines = source.split("\n");
+  const headings = rstHeadings(lines);
   const charOrder: string[] = [];
   let h2Level = -1; // Will be set to the second unique heading level seen
 
   // First pass: detect heading levels to find what maps to "h2"
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i] ?? "";
-    const prevLine = lines[i - 1] ?? "";
-    if (
-      prevLine.trim().length > 0 &&
-      /^([=\-~^"+`#:.'_*!$%&,;<>?@\\|/(){}[\]])\1{2,}$/.test(line) &&
-      line.length >= prevLine.trim().length
-    ) {
-      const level = detectRstHeadingLevel(charOrder, line[0] as string);
-      if (h2Level === -1 && level > 0) {
-        h2Level = level;
-      }
+  for (const { style } of headings.values()) {
+    const level = detectRstHeadingLevel(charOrder, style);
+    if (h2Level === -1 && level > 0) {
+      h2Level = level;
     }
   }
   // If only one heading level was found, treat it as h2
@@ -706,22 +727,10 @@ export function parseRestructuredText(
   // Determine docTitle
   let docTitle: string | undefined = frontmatter.title;
   // Check if the first heading is a title (level 0)
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i] ?? "";
-    const prevLine = lines[i - 1] ?? "";
-    if (
-      prevLine.trim().length > 0 &&
-      /^([=\-~^"+`#:.'_*!$%&,;<>?@\\|/(){}[\]])\1{2,}$/.test(line) &&
-      line.length >= prevLine.trim().length
-    ) {
-      detectRstHeadingLevel(charOrder, line[0] as string);
-      if (!docTitle) {
-        docTitle = prevLine.trim();
-      }
-      break;
-    }
+  const firstHeading = headings.keys().next().value;
+  if (!docTitle && firstHeading !== undefined) {
+    docTitle = lines[firstHeading]?.trim();
   }
-  charOrder.length = 0;
 
   if (!docTitle) {
     docTitle = fileTitle(filePath);
@@ -739,16 +748,15 @@ export function parseRestructuredText(
       continue;
     }
 
+    // An overline belongs to the heading below it, not to the section content
+    if (headings.get(i + 1)?.overline) continue;
+
     const line = lines[i] ?? "";
-    const nextLine = lines[i + 1] ?? "";
+    const heading = headings.get(i);
 
     // Check if this line is a heading (next line is underline)
-    if (
-      line.trim().length > 0 &&
-      /^([=\-~^"+`#:.'_*!$%&,;<>?@\\|/(){}[\]])\1{2,}$/.test(nextLine) &&
-      nextLine.length >= line.trim().length
-    ) {
-      const level = detectRstHeadingLevel(charOrder, nextLine[0] as string);
+    if (heading) {
+      const level = detectRstHeadingLevel(charOrder, heading.style);
 
       if (level === h2Level) {
         // Flush previous section
