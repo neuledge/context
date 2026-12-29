@@ -884,6 +884,36 @@ Clone the repository and build it.
     expect(result.sections[1].content).toContain("From source");
   });
 
+  it("keeps every section when only a later heading has an overline", () => {
+    const source = `Install
+=======
+
+Run pip install to add the package.
+
+Usage
+=====
+
+Import the module in your application code.
+
+=====
+Notes
+=====
+
+Every release is listed on the website.
+`;
+
+    const { sections } = parseRestructuredText(source, "docs/a.rst");
+
+    expect(sections.map((s) => s.sectionTitle)).toEqual([
+      "Install",
+      "Usage",
+      "Notes",
+    ]);
+    expect(sections[1].content).toBe(
+      "Import the module in your application code.",
+    );
+  });
+
   it("does not take a transition or a table border for an overline", () => {
     const source = `Title
 =====

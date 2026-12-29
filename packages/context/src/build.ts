@@ -660,8 +660,8 @@ const RST_ADORNMENT = /^([=\-~^"+`#:.'_*!$%&,;<>?@\\|/(){}[\]])\1{2,}$/;
  * Map each RST heading's title line index to its style. A style is the
  * underline character plus whether an identical overline sits above the title,
  * since docutils treats `=` over-and-under and `=` under-only as two levels.
- * The overline must follow a blank line, so a table's bottom border right above
- * a title is not read as one.
+ * As in docutils, the overline must be as long as the underline and follow a
+ * blank line, so a table's bottom border right above a title is not read as one.
  */
 function rstHeadings(
   lines: string[],
@@ -678,16 +678,25 @@ function rstHeadings(
       continue;
     }
     const overline =
-      i > 0 && lines[i - 1] === underline && !lines[i - 2]?.trim();
+      i > 0 && lines[i - 1]?.trimEnd() === underline && !lines[i - 2]?.trim();
     const char = underline[0] as string;
     headings.set(i, { style: overline ? char + char : char, overline });
+  }
+
+  // A title's style is used once. When the first style repeats, the page opens
+  // with sections, so overlines must not push them up to the title level.
+  const styles = [...headings.values()].map((heading) => heading.style);
+  if (styles.lastIndexOf(styles[0] ?? "") > 0) {
+    for (const heading of headings.values())
+      heading.style = heading.style.charAt(0);
   }
   return headings;
 }
 
 /**
  * Parse a reStructuredText file and extract sections.
- * RST headings are text lines followed by underline characters (=, -, ~, ^, etc.).
+ * RST headings are text lines followed by underline characters (=, -, ~, ^, etc.),
+ * with an optional matching overline.
  * Chunks on the second heading level encountered (equivalent to markdown h2).
  */
 export function parseRestructuredText(
