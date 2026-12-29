@@ -660,8 +660,9 @@ const RST_ADORNMENT = /^([=\-~^"+`#:.'_*!$%&,;<>?@\\|/(){}[\]])\1{2,}$/;
  * Map each RST heading's title line index to its style. A style is the
  * underline character plus whether an identical overline sits above the title,
  * since docutils treats `=` over-and-under and `=` under-only as two levels.
- * As in docutils, the overline must be as long as the underline and follow a
- * blank line, so a table's bottom border right above a title is not read as one.
+ * The overline must match the underline exactly. It need not follow a blank
+ * line: a table border has spaces between its columns, so it never matches
+ * the single-character adornment an overline has to be.
  */
 function rstHeadings(
   lines: string[],
@@ -677,18 +678,25 @@ function rstHeadings(
     ) {
       continue;
     }
-    const overline =
-      i > 0 && lines[i - 1]?.trimEnd() === underline && !lines[i - 2]?.trim();
+    const overline = i > 0 && lines[i - 1]?.trimEnd() === underline;
     const char = underline[0] as string;
     headings.set(i, { style: overline ? char + char : char, overline });
   }
 
-  // A title's style is used once. When the first style repeats, the page opens
-  // with sections, so overlines must not push them up to the title level.
-  const styles = [...headings.values()].map((heading) => heading.style);
-  if (styles.lastIndexOf(styles[0] ?? "") > 0) {
-    for (const heading of headings.values())
-      heading.style = heading.style.charAt(0);
+  // The distinction only helps when the page's first heading is itself
+  // overlined, as a title is. When it is under-only, the page opens with
+  // sections, so a later overlined heading with the same character is one of
+  // them, not a new level: merge that character's styles and leave every
+  // other character's levels alone. An overlined first heading keeps the
+  // distinction even when a later part heading reuses its style.
+  const first = headings.values().next().value;
+  if (first && !first.overline) {
+    const firstChar = first.style.charAt(0);
+    for (const heading of headings.values()) {
+      if (heading.style.charAt(0) === firstChar) {
+        heading.style = firstChar;
+      }
+    }
   }
   return headings;
 }
