@@ -3,6 +3,9 @@ description: "A promise-based Node.js ORM for SQL databases"
 repository: https://github.com/sequelize/sequelize
 
 source:
+  # Sequelize 7's docs moved from sequelize/website (its docs/ folder was
+  # deleted on 2026-12-29) into the main repository's docs/ folder; the
+  # website now reads them from there.
   type: git
-  url: https://github.com/sequelize/website
+  url: https://github.com/sequelize/sequelize
   docs_path: docs
