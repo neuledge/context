@@ -1,0 +1,10 @@
+name: "sqlalchemy"
+description: "SQLAlchemy SQL toolkit and ORM"
+repository: https://github.com/sqlalchemy/sqlalchemy
+
+source:
+  type: git
+  url: https://github.com/sqlalchemy/sqlalchemy
+  docs_path: doc/build
+  exclude_paths:
+    - "changelog/**"

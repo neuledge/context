@@ -1,0 +1,10 @@
+name: "alembic"
+description: "Alembic database migrations for SQLAlchemy"
+repository: https://github.com/sqlalchemy/alembic
+
+source:
+  type: git
+  url: https://github.com/sqlalchemy/alembic
+  docs_path: docs/build
+  exclude_paths:
+    - "changelog.rst"

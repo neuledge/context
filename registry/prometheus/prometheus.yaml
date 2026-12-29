@@ -1,0 +1,8 @@
+name: "prometheus"
+description: "Prometheus monitoring"
+repository: https://github.com/prometheus/prometheus
+
+source:
+  type: git
+  url: https://github.com/prometheus/prometheus
+  docs_path: docs

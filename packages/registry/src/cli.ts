@@ -175,6 +175,56 @@ program
   });
 
 program
+  .command("build-all")
+  .description("Build the newest version of every definition into one folder")
+  .option("--dir <path>", "Registry directory", DEFAULT_REGISTRY_DIR)
+  .option("--output <path>", "Output directory", "./dist-packages")
+  .option("--only <text>", "Only definitions whose registry/name contains this")
+  .option("--allow-failures <count>", "Failed definitions to tolerate", "0")
+  .action(async (opts) => {
+    mkdirSync(opts.output, { recursive: true });
+    const definitions = listDefinitions(opts.dir).filter(
+      (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
+    );
+    const queue = [...definitions];
+    const failures: string[] = [];
+    const worker = async () => {
+      for (let def = queue.shift(); def; def = queue.shift()) {
+        const id = `${def.registry}/${def.name}`;
+        try {
+          // The newest release may have no Git tag yet, so fall back to older ones.
+          const versions = await discoverVersions(def, { latest: 3 });
+          let lastError: unknown = new Error("no version found");
+          let built = false;
+          for (const { version } of versions) {
+            try {
+              const result = isVersioned(def)
+                ? await buildFromDefinition(def, version, opts.output)
+                : await buildUnversioned(def, opts.output);
+              console.log(`Built ${id}@${version} (${formatBuilt(result)})`);
+              built = true;
+              break;
+            } catch (error) {
+              lastError = error;
+            }
+          }
+          if (!built) throw lastError;
+        } catch (error) {
+          failures.push(id);
+          console.error(
+            `FAILED ${id}: ${error instanceof Error ? error.message : error}`,
+          );
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
+    console.log(
+      `Built ${definitions.length - failures.length} of ${definitions.length}`,
+    );
+    if (failures.length > Number(opts.allowFailures)) process.exitCode = 1;
+  });
+
+program
   .command("publish <name> [version]")
   .description("Build and publish a package to the registry server")
   .option("--dir <path>", "Registry directory", DEFAULT_REGISTRY_DIR)

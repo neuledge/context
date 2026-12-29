@@ -1,0 +1,8 @@
+name: "renovate"
+description: "Renovate dependency updates"
+repository: https://github.com/renovatebot/renovate
+
+source:
+  type: git
+  url: https://github.com/renovatebot/renovate
+  docs_path: docs/usage

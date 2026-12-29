@@ -1,0 +1,8 @@
+name: "opentofu"
+description: "OpenTofu infrastructure as code (Terraform compatible)"
+repository: https://github.com/opentofu/opentofu
+
+source:
+  type: git
+  url: https://github.com/opentofu/opentofu
+  docs_path: website/docs

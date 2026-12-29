@@ -1,0 +1,7 @@
+name: "kyverno"
+description: "Kyverno policy engine for Kubernetes"
+repository: https://github.com/kyverno/website
+
+source:
+  type: git
+  url: https://github.com/kyverno/website

@@ -1,0 +1,8 @@
+name: "kotlin"
+description: "Kotlin language, coroutines and Gradle documentation"
+repository: https://github.com/JetBrains/kotlin-web-site
+
+source:
+  type: git
+  url: https://github.com/JetBrains/kotlin-web-site
+  docs_path: docs/topics

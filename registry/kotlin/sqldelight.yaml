@@ -1,0 +1,8 @@
+name: "sqldelight"
+description: "SQLDelight typesafe SQL for Kotlin"
+repository: https://github.com/sqldelight/sqldelight
+
+source:
+  type: git
+  url: https://github.com/sqldelight/sqldelight
+  docs_path: docs

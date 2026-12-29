@@ -1,0 +1,11 @@
+name: "pytest"
+description: "pytest testing framework"
+repository: https://github.com/pytest-dev/pytest
+
+source:
+  type: git
+  url: https://github.com/pytest-dev/pytest
+  docs_path: doc/en
+  exclude_paths:
+    - "announce/**"
+    - "changelog.rst"

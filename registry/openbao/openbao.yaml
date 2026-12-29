@@ -1,0 +1,8 @@
+name: "openbao"
+description: "OpenBao secrets management"
+repository: https://github.com/openbao/openbao
+
+source:
+  type: git
+  url: https://github.com/openbao/openbao
+  docs_path: website/content/docs

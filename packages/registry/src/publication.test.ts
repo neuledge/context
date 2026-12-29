@@ -537,6 +537,24 @@ globalThis.fetch = (url, init) => String(url).startsWith("https://registry.npmjs
     expect(uploads).toBe(2);
   }, 60_000);
 
+  it("build-all builds every definition and only tolerates allowed failures", async () => {
+    defineGit();
+    expect(await cli("build-all")).toMatchObject({
+      status: 0,
+      output: expect.stringContaining("Built 1 of 1"),
+    });
+    const missing = pathToFileURL(join(root, "missing-repository")).href;
+    writeFileSync(
+      join(root, "definitions", "custom", "broken.yaml"),
+      `name: broken\nsource:\n  type: git\n  url: ${missing}\n`,
+    );
+    const failed = await cli("build-all");
+    expect(failed.status).toBe(1);
+    expect(failed.output).toContain("FAILED custom/broken");
+    expect(failed.output).toContain("Built 1 of 2");
+    expect((await cli("build-all", "--allow-failures", "1")).status).toBe(0);
+  }, 60_000);
+
   it("reports unreachable source repositories as failures", async () => {
     defineGit();
     expect((await cli("publish", "docs")).status).toBe(0);

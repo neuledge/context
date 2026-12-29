@@ -1,0 +1,8 @@
+name: "uv"
+description: "uv Python package and project manager"
+repository: https://github.com/astral-sh/uv
+
+source:
+  type: git
+  url: https://github.com/astral-sh/uv
+  docs_path: docs

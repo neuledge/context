@@ -1,0 +1,8 @@
+name: "okhttp"
+description: "OkHttp HTTP client for Kotlin and Java"
+repository: https://github.com/square/okhttp
+
+source:
+  type: git
+  url: https://github.com/square/okhttp
+  docs_path: docs
