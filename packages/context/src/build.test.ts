@@ -801,6 +801,224 @@ This section contains only plain text without any code blocks or examples.
     expect(result.sections[0].hasCode).toBe(true);
     expect(result.sections[1].hasCode).toBe(false);
   });
+
+  it("treats an overlined title as its own level above same-character sections", () => {
+    const source = `=====
+Title
+=====
+
+Install
+=======
+
+Run pip install to add the package.
+
+From source
+-----------
+
+Clone the repository and build it.
+
+Usage
+=====
+
+Import the module in your application code.
+`;
+
+    const result = parseRestructuredText(source, "docs/install.rst");
+
+    expect(result.frontmatter.title).toBe("Title");
+    expect(result.sections.map((s) => s.sectionTitle)).toEqual([
+      "Install",
+      "Usage",
+    ]);
+    expect(result.sections[0].content).toContain("From source");
+  });
+
+  it("keeps heading overlines out of section content", () => {
+    const source = `Title
+=====
+
+Intro
+-----
+
+Some introductory text for the guide.
+
+---------
+Changelog
+---------
+
+Every release is listed below.
+`;
+
+    const { sections } = parseRestructuredText(source, "docs/changes.rst");
+
+    expect(sections[0].sectionTitle).toBe("Intro");
+    expect(sections[0].content).toBe(
+      "Some introductory text for the guide.\n\nChangelog\n---------\n\nEvery release is listed below.",
+    );
+  });
+
+  it("accepts an indented overlined title", () => {
+    const source = `===========
+  Title
+===========
+Text may start right below the underline.
+
+Install
+=======
+
+Run pip install to add the package.
+
+From source
+-----------
+
+Clone the repository and build it.
+`;
+
+    const result = parseRestructuredText(source, "docs/a.rst");
+
+    expect(result.frontmatter.title).toBe("Title");
+    expect(result.sections.map((s) => s.sectionTitle)).toEqual([
+      "Introduction",
+      "Install",
+    ]);
+    expect(result.sections[1].content).toContain("From source");
+  });
+
+  it("keeps every section when only a later heading has an overline", () => {
+    const source = `Install
+=======
+
+Run pip install to add the package.
+
+Usage
+=====
+
+Import the module in your application code.
+
+=====
+Notes
+=====
+
+Every release is listed on the website.
+`;
+
+    const { sections } = parseRestructuredText(source, "docs/a.rst");
+
+    expect(sections.map((s) => s.sectionTitle)).toEqual([
+      "Install",
+      "Usage",
+      "Notes",
+    ]);
+    expect(sections[1].content).toBe(
+      "Import the module in your application code.",
+    );
+  });
+
+  it("keeps the only section before an overlined same-character heading", () => {
+    const source = `Install
+=======
+
+Run pip install to add the package.
+
+=====
+Notes
+=====
+
+Every release is listed on the website.
+`;
+
+    const { sections } = parseRestructuredText(source, "docs/a.rst");
+
+    expect(sections.map((s) => s.sectionTitle)).toEqual(["Install", "Notes"]);
+    expect(sections[0].content).toBe("Run pip install to add the package.");
+  });
+
+  it("keeps the overline distinction when a part reuses the title style", () => {
+    const source = `========
+Part One
+========
+
+Alpha
+=====
+
+Alpha body text continues here in full.
+
+Beta
+====
+
+Beta body text continues here in full.
+
+========
+Part Two
+========
+
+Gamma
+=====
+
+Gamma body text continues here in full.
+`;
+
+    const result = parseRestructuredText(source, "docs/a.rst");
+
+    expect(result.frontmatter.title).toBe("Part One");
+    expect(result.sections.map((s) => s.sectionTitle)).toEqual([
+      "Alpha",
+      "Beta",
+      "Gamma",
+    ]);
+  });
+
+  it("keeps an overline that abuts paragraph text out of its content", () => {
+    const source = `=====
+Title
+=====
+
+Intro paragraph text that is long.
+-------
+Install
+-------
+
+Run pip install to add the package.
+`;
+
+    const { sections } = parseRestructuredText(source, "docs/a.rst");
+
+    expect(sections.map((s) => s.sectionTitle)).toEqual([
+      "Introduction",
+      "Install",
+    ]);
+    expect(sections[0].content).toBe("Intro paragraph text that is long.");
+  });
+
+  it("does not take a transition or a table border for an overline", () => {
+    const source = `Title
+=====
+
+Install
+-------
+
+Run pip install to add the package.
+
+-------
+
+Usage
+-----
+
+Pass any of these options.
+
+======  =======
+Option  Default
+======  =======
+debug   false
+======  =======
+`;
+
+    const { sections } = parseRestructuredText(source, "docs/a.rst");
+
+    expect(sections.map((s) => s.sectionTitle)).toEqual(["Install", "Usage"]);
+    expect(sections[0].content).toContain("-------");
+    expect(sections[1].content).toContain("Option  Default");
+  });
 });
 
 describe("parseDocument", () => {
