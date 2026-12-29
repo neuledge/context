@@ -1,0 +1,8 @@
+name: "kotlinx-coroutines"
+description: "Kotlin coroutines, channels and flows guide"
+repository: https://github.com/Kotlin/kotlinx.coroutines
+
+source:
+  type: git
+  url: https://github.com/Kotlin/kotlinx.coroutines
+  docs_path: docs/topics

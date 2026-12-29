@@ -1,0 +1,8 @@
+name: "talos"
+description: "Talos Linux and Omni documentation"
+repository: https://github.com/siderolabs/docs
+
+source:
+  type: git
+  url: https://github.com/siderolabs/docs
+  docs_path: public

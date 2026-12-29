@@ -1,0 +1,10 @@
+name: "celery"
+description: "Celery distributed task queue"
+repository: https://github.com/celery/celery
+
+source:
+  type: git
+  url: https://github.com/celery/celery
+  docs_path: docs
+  exclude_paths:
+    - "history/**"

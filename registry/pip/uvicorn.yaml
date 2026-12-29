@@ -1,0 +1,8 @@
+name: "uvicorn"
+description: "Uvicorn ASGI server"
+repository: https://github.com/Kludex/uvicorn
+
+source:
+  type: git
+  url: https://github.com/Kludex/uvicorn
+  docs_path: docs

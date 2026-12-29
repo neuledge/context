@@ -1,0 +1,10 @@
+name: "cloudnative-pg"
+description: "CloudNativePG PostgreSQL operator"
+repository: https://github.com/cloudnative-pg/cloudnative-pg
+
+source:
+  type: git
+  url: https://github.com/cloudnative-pg/cloudnative-pg
+  docs_path: docs/src
+  exclude_paths:
+    - "release_notes/**"

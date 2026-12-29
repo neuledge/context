@@ -1,0 +1,10 @@
+name: "cert-manager"
+description: "cert-manager certificates for Kubernetes"
+repository: https://github.com/cert-manager/website
+
+source:
+  type: git
+  url: https://github.com/cert-manager/website
+  docs_path: content/docs
+  exclude_paths:
+    - "releases/**"

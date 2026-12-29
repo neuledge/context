@@ -1,0 +1,8 @@
+name: "fastlane"
+description: "fastlane build and release automation for iOS and Android"
+repository: https://github.com/fastlane/docs
+
+source:
+  type: git
+  url: https://github.com/fastlane/docs
+  docs_path: docs

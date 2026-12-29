@@ -1,0 +1,89 @@
+name: Upstream sync
+
+# Daily: merge neuledge/context into main when it merges cleanly and the tests pass.
+# Otherwise the run fails, GitHub sends an email and main stays as it is.
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: upstream-sync
+
+env:
+  UPSTREAM: https://github.com/neuledge/context.git
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Runs new upstream code, so it gets no write access.
+    permissions:
+      contents: read
+    outputs:
+      upstream: ${{ steps.merge.outputs.upstream }}
+      base: ${{ steps.merge.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          set -eu
+          git fetch --no-tags "$UPSTREAM" main
+          new=$(git rev-parse FETCH_HEAD)
+          if git merge-base --is-ancestor "$new" HEAD; then
+            echo "Already up to date."
+            exit 0
+          fi
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git log --oneline "HEAD..$new" | tee -a "$GITHUB_STEP_SUMMARY"
+          git -c user.name=sync -c user.email=sync@localhost merge --no-edit "$new"
+          echo "upstream=$new" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v6
+        if: steps.merge.outputs.upstream
+        with:
+          version: 10.27.0
+
+      - uses: actions/setup-node@v7
+        if: steps.merge.outputs.upstream
+        with:
+          node-version: '22'
+
+      - name: Test the merged code
+        if: steps.merge.outputs.upstream
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm lint
+          pnpm test
+
+  push:
+    needs: test
+    if: needs.test.outputs.upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.test.outputs.base }}
+          fetch-depth: 0
+
+      - name: Repeat the tested merge and push it
+        env:
+          TESTED: ${{ needs.test.outputs.upstream }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags "$UPSTREAM" "$TESTED"
+          git merge --no-edit "$TESTED"
+          git push origin HEAD:main

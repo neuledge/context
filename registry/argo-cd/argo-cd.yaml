@@ -1,0 +1,10 @@
+name: "argo-cd"
+description: "Argo CD GitOps for Kubernetes"
+repository: https://github.com/argoproj/argo-cd
+
+source:
+  type: git
+  url: https://github.com/argoproj/argo-cd
+  docs_path: docs
+  exclude_paths:
+    - "proposals/**"

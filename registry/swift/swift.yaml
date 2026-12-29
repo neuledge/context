@@ -1,0 +1,8 @@
+name: "swift"
+description: "The Swift Programming Language book"
+repository: https://github.com/swiftlang/swift-book
+
+source:
+  type: git
+  url: https://github.com/swiftlang/swift-book
+  docs_path: TSPL.docc

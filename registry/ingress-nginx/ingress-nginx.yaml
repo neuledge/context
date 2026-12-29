@@ -1,0 +1,8 @@
+name: "ingress-nginx"
+description: "ingress-nginx controller for Kubernetes"
+repository: https://github.com/kubernetes/ingress-nginx
+
+source:
+  type: git
+  url: https://github.com/kubernetes/ingress-nginx
+  docs_path: docs

@@ -1,0 +1,8 @@
+name: "helm"
+description: "Helm package manager for Kubernetes"
+repository: https://github.com/helm/helm-www
+
+source:
+  type: git
+  url: https://github.com/helm/helm-www
+  docs_path: docs

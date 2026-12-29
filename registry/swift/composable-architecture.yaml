@@ -1,0 +1,8 @@
+name: "composable-architecture"
+description: "The Composable Architecture (TCA) for Swift apps"
+repository: https://github.com/pointfreeco/swift-composable-architecture
+
+source:
+  type: git
+  url: https://github.com/pointfreeco/swift-composable-architecture
+  docs_path: Sources/ComposableArchitecture/Documentation.docc
