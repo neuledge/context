@@ -4,6 +4,7 @@ One container that holds the newest documentation of every library in `registry/
 and answers MCP requests on `/mcp`. Questions stay on the server: it has no tool
 that searches or downloads elsewhere.
 
+- **Use it from another machine:** [CONNECT.md](CONNECT.md)
 - **Add a library:** add one YAML file under `registry/` (see `registry/README.md`), then
   `pnpm --filter @neuledge/registry registry build-all --only <name>` to try it.
 - **Build:** `docker build -f hosted/Dockerfile --build-arg DOCS_DATE=$(date +%F) -t docs-context .`
