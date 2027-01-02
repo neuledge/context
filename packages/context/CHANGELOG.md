@@ -4,7 +4,7 @@
 
 ### Patch Changes
 
-- [#257](https://github.com/neuledge/context/pull/257) [`a196c53`](https://github.com/neuledge/context/commit/a196c53dedc09c611c554c8bc3c8642786591684) Thanks [@human0-bot](https://github.com/apps/human0-bot)! - Keep reStructuredText section headings when the page title has an overline: when the title is overlined, it and sections underlined with the same character are now separate levels, and an overline that matches its underline no longer leaks into the section before it
+- [#257](https://github.com/neuledge/context/pull/257) [`a196c53`](https://github.com/neuledge/context/commit/a196c53dedc09c611c554c8bc3c8642786591684) Thanks [@Shubham0523](https://github.com/Shubham0523)! - Keep reStructuredText section headings when the page title has an overline: when the title is overlined, it and sections underlined with the same character are now separate levels, and an overline that matches its underline no longer leaks into the section before it
 
 ## 2.0.5
 
